@@ -41,8 +41,7 @@ export function useLeads() {
       )
       success.value = true
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to submit'
-      error.value = msg
+      error.value = 'An unexpected error occurred while submitting your request. Please try again later.'
       logger.error('Error submitting lead:', err)
     } finally {
       loading.value = false

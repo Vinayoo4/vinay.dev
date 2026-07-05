@@ -33,12 +33,19 @@ const displayProducts = computed(() => {
   }
 
   const seen = new Set<string>()
-  return store.products.filter(p => {
+  const result = []
+
+  for (const p of store.products) {
+    if (result.length >= 5) break
+
     const cat = p.category || 'uncategorized'
-    if (seen.has(cat)) return false
-    seen.add(cat)
-    return true
-  }).slice(0, 5)
+    if (!seen.has(cat)) {
+      seen.add(cat)
+      result.push(p)
+    }
+  }
+
+  return result
 })
 
 const getPosition = (index: number): [number, number, number] => {

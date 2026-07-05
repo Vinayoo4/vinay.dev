@@ -1,8 +1,8 @@
 import { Client, Account, Databases, Storage } from 'appwrite'
 
 const client = new Client()
-    .setEndpoint("https://syd.cloud.appwrite.io/v1")
-    .setProject("69d77850001bef04a924")
+    .setEndpoint(import.meta.env.VITE_APPWRITE_ENDPOINT || "")
+    .setProject(import.meta.env.VITE_APPWRITE_PROJECT_ID || "")
 
 const account = new Account(client)
 const databases = new Databases(client)
